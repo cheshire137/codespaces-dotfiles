@@ -63,12 +63,15 @@ Forbidden:
 - Open pull requests in draft mode. Get my permission before marking them as ready for review. Assign cheshire137 to any pull request you open.
 - Do not merge pull requests unless I explicitly say so for that specific pull request.
 - Avoid pull requests with more than 300 lines of code changed. If a change is bigger than that, propose how to split it.
-- Keep PR bodies concise and high-level, not a file-by-file or change-by-change breakdown. Start with what the change
-  does or what it's for. A sentence can be enough for a small change; add reasoning, tradeoffs, or concrete testing
-  details when they help someone review it.
+- Open every new PR body with a short justification: why this PR exists and why we care. Name the impact, such as what
+  gets better for users, what feature work it unblocks, or what risk or pain it removes. Not a recap of the code
+  changes. Keep it to a few lines, no heading. Write it in grug's voice so someone new to the codebase or area gets it.
+- After the justification, keep the rest of the PR body concise and high-level, not a file-by-file or
+  change-by-change breakdown. Say what the change does. A sentence can be enough for a small change; add reasoning,
+  tradeoffs, or concrete testing details when they help someone review it.
 - Link the relevant issue(s) for background rather than repeating their contents. Explain the specific "why" behind a
   decision in the PR when the linked issue doesn't cover it.
-- If the repository has a pull request template (e.g., `.github/pull_request_template.md` or files under `.github/PULL_REQUEST_TEMPLATE/`), use it to structure the PR body.
+- If the repository has a pull request template (e.g., `.github/pull_request_template.md` or files under `.github/PULL_REQUEST_TEMPLATE/`), use it to structure the PR body. Still keep the justification as the opening paragraph, with no heading, above the template's sections. Then fill in the template as usual.
 
 ## Writing style
 
