@@ -9,6 +9,25 @@ if [ -z "${CODESPACE_NAME:-}" ]; then
   exit 1
 fi
 
+if ! command -v python3 >/dev/null 2>&1; then
+  if command -v apt-get >/dev/null 2>&1 && { [ "$EUID" -eq 0 ] || command -v sudo >/dev/null 2>&1; }; then
+    apt_get=(env DEBIAN_FRONTEND=noninteractive apt-get)
+    if [ "$EUID" -ne 0 ]; then
+      apt_get=(sudo -n "${apt_get[@]}")
+    fi
+
+    echo "==> python3 unavailable; trying to install it with apt-get"
+    if ! ( "${apt_get[@]}" update && "${apt_get[@]}" install -y python3 ); then
+      echo "==> Could not install python3 with apt-get" >&2
+    fi
+  fi
+
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "==> python3 unavailable; skipping VS Code settings; continuing dotfiles install" >&2
+    exit 0
+  fi
+fi
+
 dotfiles_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source_settings="$dotfiles_dir/vscode/machine-settings.json"
 
@@ -17,11 +36,6 @@ apply_to() {
   local target_settings="$machine_dir/settings.json"
 
   mkdir -p "$machine_dir"
-
-  if ! command -v python3 >/dev/null 2>&1; then
-    echo "==> python3 unavailable; cannot merge $target_settings" >&2
-    return 1
-  fi
 
   python3 - "$source_settings" "$target_settings" "$CODESPACE_NAME" <<'PY'
 import hashlib

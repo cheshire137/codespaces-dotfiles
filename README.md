@@ -13,6 +13,6 @@ The script hashes `CODESPACE_NAME` to pick one of eight dark colors. Each codesp
 
 The script merges settings into `data/Machine/settings.json` under `~/.vscode-remote` and `~/.vscode-server` when those dirs exist. If neither exists yet, it creates the `~/.vscode-remote` settings. Unrelated settings and nested keys stay in place; keys in the dotfiles config win.
 
-Existing settings must be JSON without comments or trailing commas. If a merge fails, the script reports an error and leaves that file untouched. Applying settings needs `python3`.
+Existing settings must be JSON without comments or trailing commas. If a merge fails, the script reports an error and leaves that file untouched. Applying settings needs `python3`. If it's missing, the script tries `apt-get update` and `apt-get install -y python3`, using non-interactive `sudo` when not running as root. If Python still isn't available, it warns and skips VS Code settings so the rest of the dotfiles install can run. Install Python and rerun the command below to apply the skipped settings.
 
 To apply changes in an existing codespace, run `bash /workspaces/.codespaces/.persistedshare/dotfiles/apply-vscode-settings.sh`.
