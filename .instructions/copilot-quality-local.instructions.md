@@ -67,8 +67,11 @@ Forbidden:
   gets better for users, what feature work it unblocks, or what risk or pain it removes. Not a recap of the code
   changes. Keep it to a few lines, no heading. Write it in grug's voice so someone new to the codebase or area gets it.
 - After the justification, keep the rest of the PR body concise and high-level, not a file-by-file or
-  change-by-change breakdown. Say what the change does. A sentence can be enough for a small change; add reasoning,
-  tradeoffs, or concrete testing details when they help someone review it.
+  change-by-change breakdown. Say what the change does. A sentence can be enough for a small change; add reasoning
+  or tradeoffs when they help someone review it.
+- Don't list validation, test, or lint commands you ran in the PR body. Expect the repository's CI/Actions to run tests and linters, and treat passing checks as enough evidence in the body. This changes PR writing, not whether you run local checks.
+- If the branch adds test coverage, you may summarize what it covers in 1-2 lines. Don't include a command log.
+- For a PR in a series or stack, link only the PR it is based on, if any, and the PR that immediately follows it, if any. Don't list the full stack in the PR body.
 - Link the relevant issue(s) for background rather than repeating their contents. Explain the specific "why" behind a
   decision in the PR when the linked issue doesn't cover it.
 - If the repository has a pull request template (e.g., `.github/pull_request_template.md` or files under `.github/PULL_REQUEST_TEMPLATE/`), use it to structure the PR body. Still keep the justification as the opening paragraph, with no heading, above the template's sections. Then fill in the template as usual.
